@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
 import { ThemeToggle } from "./theme-toggle";
 import { useCart, cartCount } from "@/store/cart";
 import { useUI } from "@/store/ui";
+import { useIsClient } from "@/lib/use-is-client";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -19,9 +20,8 @@ export function Header() {
   const pathname = usePathname();
   const lines = useCart((s) => s.lines);
   const { setCartOpen, setOrdersOpen, mobileNavOpen, setMobileNavOpen } = useUI();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const count = mounted ? cartCount(lines) : 0;
+  const isClient = useIsClient();
+  const count = isClient ? cartCount(lines) : 0;
 
   useEffect(() => {
     setMobileNavOpen(false);

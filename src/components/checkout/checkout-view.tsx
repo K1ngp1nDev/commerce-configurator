@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
 import { useCart, cartTotals } from "@/store/cart";
 import { useSaved } from "@/store/saved";
 import { useUI } from "@/store/ui";
 import { formatPrice, getProduct } from "@/lib/catalog";
+import { useIsClient } from "@/lib/use-is-client";
 import { ProductArt } from "@/components/product-art";
 import type { Order } from "@/lib/types";
 
@@ -71,8 +72,7 @@ export function CheckoutView() {
   const [touchedNext, setTouchedNext] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const isClient = useIsClient();
 
   const expressFee = 19;
   const shipping =
@@ -126,7 +126,7 @@ export function CheckoutView() {
     }, 1400);
   };
 
-  const empty = mounted && lines.length === 0 && !placedOrder;
+  const empty = isClient && lines.length === 0 && !placedOrder;
 
   const slide = useMemo(
     () => ({

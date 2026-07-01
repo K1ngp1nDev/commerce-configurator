@@ -58,7 +58,7 @@ export function HomeView() {
               variants={item}
               className="font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
             >
-              Sound, built
+              Sound, built{" "}
               <br />
               <span className="text-accent">your way.</span>
             </motion.h1>
