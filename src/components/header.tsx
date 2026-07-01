@@ -32,22 +32,32 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
         <button
           type="button"
-          aria-label="Open menu"
+          aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileNavOpen}
           className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface md:hidden"
           onClick={() => setMobileNavOpen(!mobileNavOpen)}
         >
-          <div className="flex w-4 flex-col gap-1">
+          <div className="relative h-4 w-4">
             <motion.span
-              animate={{ rotate: mobileNavOpen ? 45 : 0, y: mobileNavOpen ? 3 : 0 }}
-              className="block h-0.5 w-full rounded bg-ink"
+              animate={{
+                rotate: mobileNavOpen ? 45 : 0,
+                y: mobileNavOpen ? 0 : -5,
+              }}
+              transition={{ type: "spring", stiffness: 420, damping: 32 }}
+              className="absolute left-0 top-[7px] block h-0.5 w-full rounded bg-ink"
             />
             <motion.span
               animate={{ opacity: mobileNavOpen ? 0 : 1 }}
-              className="block h-0.5 w-full rounded bg-ink"
+              transition={{ duration: 0.12 }}
+              className="absolute left-0 top-[7px] block h-0.5 w-full rounded bg-ink"
             />
             <motion.span
-              animate={{ rotate: mobileNavOpen ? -45 : 0, y: mobileNavOpen ? -3 : 0 }}
-              className="block h-0.5 w-full rounded bg-ink"
+              animate={{
+                rotate: mobileNavOpen ? -45 : 0,
+                y: mobileNavOpen ? 0 : 5,
+              }}
+              transition={{ type: "spring", stiffness: 420, damping: 32 }}
+              className="absolute left-0 top-[7px] block h-0.5 w-full rounded bg-ink"
             />
           </div>
         </button>
